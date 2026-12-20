@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrewAI Fundamentals na Prática com Projetos em Python</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="titulo">
+    <h1>🤖 CrewAI Fundamentals na Prática</h1>
+    <p>com Projetos em Python · Flask · Computação Clássica e Quântica</p>
+  </div>
+  <div class="contatos">
+    <strong>📞 Meus Contatos:</strong>
+    <a href="{{ c.site }}" target="_blank" rel="noopener">{{ c.site_txt }}</a>
+    <span>📱 WhatsApp: <a href="{{ c.whatsapp }}" target="_blank" rel="noopener">{{ c.whatsapp_txt }}</a></span>
+    <span>✉️ Email: <a href="mailto:{{ c.email }}">{{ c.email }}</a></span>
+    <span>🔗 LinkedIn: <a href="{{ c.linkedin }}" target="_blank" rel="noopener">{{ c.linkedin_txt }}</a></span>
+  </div>
+</header>
+
+<section class="banner">
+  <img src="{{ url_for('static', filename='img/banner.png') }}"
+       alt="Qualidade, Agilidade e Simplicidade — Diploma de Graduação em Ciência de Dados">
+</section>
+
+<nav class="abas">
+  <button class="aba ativa" data-alvo="classica">💻 Computação Clássica</button>
+  <button class="aba" data-alvo="quantica">⚛️ Computação Quântica</button>
+</nav>
+
+<main>
+<!-- ======================= CLÁSSICA ======================= -->
+<section id="classica" class="painel ativo">
+  <div class="intro">
+    <b>Fundamentos do CrewAI:</b> <code>Agent</code> (role, goal, backstory) ·
+    <code>Task</code> (description, expected_output, context) · <code>Crew</code> ·
+    <code>Process</code> (sequential / hierarchical) · <code>Tools</code>.
+    Modo: {% if crewai_real %}<span class="tag ok">CrewAI real disponível</span>{% else %}<span class="tag">núcleo offline (sem chave de API)</span>{% endif %}
+  </div>
+
+  <div class="grade">
+    <article class="card">
+      <h2>1 · Crew de Pesquisa e Redação</h2>
+      <p class="sub">Processo sequencial: Pesquisador → Redator → Editor, com ferramenta de base de conhecimento.</p>
+      <label>Tema <input id="tema" value="CrewAI agentes python"></label>
+      {% if crewai_real %}<label class="chk"><input type="checkbox" id="real"> usar LLM real</label>{% endif %}
+      <button onclick="pesquisa()">▶ kickoff()</button>
+      <div id="r-pesquisa" class="saida"></div>
+    </article>
+
+    <article class="card">
+      <h2>2 · Crew de Análise de Dados</h2>
+      <p class="sub">Analista (ferramentas estatísticas) → Previsor (regressão) → Relator.</p>
+      <label>Vendas por período <input id="valores" value="10, 12, 13, 15, 14, 17, 19, 18, 21"></label>
+      <button onclick="dados()">▶ kickoff()</button>
+      <canvas id="g-dados" height="170"></canvas>
+      <div id="r-dados" class="saida"></div>
+    </article>
+
+    <article class="card">
+      <h2>3 · Crew Hierárquica de Atendimento</h2>
+      <p class="sub">Um gerente delega o chamado ao especialista: Suporte, Financeiro ou Comercial.</p>
+      <label>Mensagem do cliente
+        <select id="exemplos" onchange="document.getElementById('msg').value=this.value">
+          <option>Meu aplicativo está travando no login</option>
+          <option>Fui cobrado duas vezes na fatura do cartão</option>
+          <option>Quero um orçamento para um dashboard em Flask</option>
+        </select>
+      </label>
+      <textarea id="msg" rows="2">Meu aplicativo está travando no login</textarea>
+      <button onclick="atendimento()">▶ kickoff()</button>
+      <div id="r-atendimento" class="saida"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= QUÂNTICA ======================= -->
+<section id="quantica" class="painel">
+  <div class="intro">
+    Simulador de vetor de estado em NumPy aplicado a problemas de uma crew de agentes:
+    <b>QAOA</b> para dividir tarefas, <b>Grover</b> para achar o agente certo e
+    <b>emaranhamento (CHSH)</b> para coordenar dois agentes sem comunicação.
+  </div>
+
+  <div class="grade">
+    <article class="card">
+      <h2>1 · QAOA: alocação de tarefas</h2>
+      <p class="sub">Cada qubit é uma tarefa (0 = Agente A, 1 = Agente B). Custo = esforço + penalidade × desequilíbrio².</p>
+      <label>Custos por tarefa "A:B" (uma por linha)
+        <textarea id="custos" rows="4">3:1
+1:4
+2:2
+5:1</textarea></label>
+      <div class="linha">
+        <label>Penalidade <input id="penal" type="number" value="1" step="0.5"></label>
+        <label>Camadas p <input id="camadas" type="number" value="2" min="1" max="4"></label>
+      </div>
+      <button onclick="qaoa()">⚛ Executar QAOA</button>
+      <canvas id="g-qaoa" height="170"></canvas>
+      <div id="r-qaoa" class="saida"></div>
+    </article>
+
+    <article class="card">
+      <h2>2 · Grover: busca do agente</h2>
+      <p class="sub">16 agentes em 4 qubits. O oráculo marca quem tem todas as habilidades.</p>
+      <label>Habilidades (python, dados, nuvem, web, escrita, pesquisa, quantica, gestao)
+        <input id="habs" value="python, dados"></label>
+      <button onclick="grover()">⚛ Executar Grover</button>
+      <canvas id="g-grover" height="170"></canvas>
+      <div id="r-grover" class="saida"></div>
+    </article>
+
+    <article class="card">
+      <h2>3 · Agentes emaranhados (jogo CHSH)</h2>
+      <p class="sub">Dois agentes respondem sem se comunicar. Com um par de Bell vencem ≈85%; o limite clássico é 75%.</p>
+      <label>Rodadas <input id="rodadas" type="number" value="2000" min="100" max="20000"></label>
+      <button onclick="jogo()">⚛ Jogar</button>
+      <canvas id="g-chsh" height="170"></canvas>
+      <div id="r-chsh" class="saida"></div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  © Pedro Paulo Ribeiro · <a href="{{ c.site }}" target="_blank" rel="noopener">{{ c.site_txt }}</a> ·
+  Qualidade · Agilidade · Simplicidade
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

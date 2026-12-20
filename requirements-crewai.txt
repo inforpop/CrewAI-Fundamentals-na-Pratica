@@ -1,0 +1,3 @@
+# Opcional: CrewAI oficial com LLM real (precisa de chave de API)
+-r requirements.txt
+crewai
